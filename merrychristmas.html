@@ -1,0 +1,440 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Merry Christmas 🎄</title>
+
+    <style>
+        /* Common Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #061f17, #064d32, #092d20);
+            color: white;
+        }
+
+        /* Snow Animation */
+        .snow {
+            position: fixed;
+            top: -20px;
+            color: white;
+            pointer-events: none;
+            z-index: 20;
+            animation: snowfall linear infinite;
+        }
+
+        @keyframes snowfall {
+            to {
+                transform: translateY(110vh) rotate(360deg);
+            }
+        }
+
+        /* Screen Design */
+        .screen {
+            min-height: 100vh;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 25px;
+            position: relative;
+        }
+
+        .screen.active {
+            display: flex;
+        }
+
+        /* Main Container */
+        .container {
+            width: 100%;
+            max-width: 600px;
+            padding: 40px 25px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 215, 0, 0.4);
+            border-radius: 25px;
+            box-shadow: 0 0 35px rgba(255, 215, 0, 0.15);
+            backdrop-filter: blur(10px);
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Heading */
+        h1 {
+            color: #ffd700;
+            font-size: clamp(2rem, 6vw, 3.5rem);
+            text-shadow: 0 0 10px gold, 0 0 25px orange;
+            margin-bottom: 20px;
+        }
+
+        .subtitle {
+            font-size: 18px;
+            margin: 15px 0 25px;
+            color: #f5f5dc;
+        }
+
+        /* Christmas Tree */
+        .tree {
+            font-size: clamp(90px, 20vw, 150px);
+            margin: 15px 0;
+            animation: bounce 2s infinite ease-in-out;
+            filter: drop-shadow(0 0 15px #ffd700);
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-18px);
+            }
+        }
+
+        /* Input Field */
+        input {
+            width: 100%;
+            padding: 15px;
+            border-radius: 30px;
+            border: 2px solid gold;
+            outline: none;
+            font-size: 17px;
+            text-align: center;
+            margin: 15px 0;
+            background: white;
+            color: #064d32;
+        }
+
+        input:focus {
+            box-shadow: 0 0 15px gold;
+        }
+
+        /* Buttons */
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+
+        button {
+            border: none;
+            padding: 14px 32px;
+            border-radius: 30px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            color: #14351e;
+            background: linear-gradient(45deg, #ffd700, #ffae00);
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.4);
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 25px gold;
+        }
+
+        .clear {
+            background: linear-gradient(45deg, #fff, #ccc);
+            color: #064d32;
+        }
+
+        .back {
+            background: linear-gradient(45deg, #e63946, #a80016);
+            color: white;
+            margin-top: 20px;
+        }
+
+        /* Error Message */
+        .error {
+            color: #ffaaaa;
+            margin-top: 12px;
+            min-height: 20px;
+        }
+
+        /* Greeting Section */
+        .greeting h1 {
+            animation: glow 2s infinite alternate;
+        }
+
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 10px gold;
+            }
+
+            to {
+                text-shadow: 0 0 25px gold, 0 0 45px orange;
+            }
+        }
+
+        .greeting-name {
+            color: #fff;
+            font-size: clamp(25px, 6vw, 38px);
+            margin: 20px 0;
+            font-weight: bold;
+            text-shadow: 0 0 15px gold;
+        }
+
+        .message {
+            font-size: 18px;
+            line-height: 1.8;
+            color: #fff3cd;
+        }
+
+        .gifts {
+            font-size: clamp(35px, 8vw, 50px);
+            margin: 25px 0;
+            animation: bounce 2s infinite;
+        }
+
+        .footer {
+            margin-top: 25px;
+            color: #e7d9a0;
+            font-size: 14px;
+        }
+
+        /* Second Screen Background */
+        #secondScreen {
+            background:
+                linear-gradient(
+                    rgba(2, 10, 30, 0.35),
+                    rgba(2, 10, 30, 0.55)
+                ),
+                url('./christmas-full-background.png.jpeg');
+
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: scroll;
+            min-height: 100vh;
+        }
+
+        /* Greeting Card Background */
+        #secondScreen .container {
+            background:
+                linear-gradient(
+                    rgba(0, 0, 0, 0.58),
+                    rgba(0, 0, 0, 0.62)
+                ),
+                url('./christmas-panda-rabbit.png.jpeg');
+
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            border: 2px solid gold;
+            box-shadow: 0 0 35px rgba(255, 215, 0, 0.55);
+            backdrop-filter: none;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 480px) {
+            .container {
+                padding: 30px 18px;
+            }
+
+            .subtitle {
+                font-size: 16px;
+            }
+
+            .message {
+                font-size: 16px;
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+
+            button {
+                width: 100%;
+            }
+
+            #secondScreen {
+                background-position: center;
+                background-attachment: scroll;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- FIRST SCREEN -->
+    <section class="screen active" id="firstScreen">
+
+        <div class="container">
+
+            <div class="tree">🎄</div>
+
+            <h1>Merry Christmas!</h1>
+
+            <p class="subtitle">
+                🎅 Welcome to the Christmas Celebration! 🎅
+                <br><br>
+                Enter your name to receive a special Christmas wish.
+            </p>
+
+            <input
+                type="text"
+                id="username"
+                placeholder="Enter Your Name 💛"
+                maxlength="30"
+                autocomplete="name"
+            >
+
+            <div class="buttons">
+
+                <button onclick="showGreeting()">
+                    🎁 Submit
+                </button>
+
+                <button class="clear" onclick="clearForm()">
+                    🧹 Clear
+                </button>
+
+            </div>
+
+            <p class="error" id="error"></p>
+
+            <div class="gifts">
+                🎁 ⭐ 🎅 🎁
+            </div>
+
+            <div class="footer">
+                Made with 💛 Christmas Special
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- SECOND SCREEN -->
+    <section class="screen greeting" id="secondScreen">
+
+        <div class="container">
+
+            <div class="tree">🎄</div>
+
+            <h1>✨ Merry Christmas ✨</h1>
+
+            <div class="greeting-name" id="greetingName">
+                Happy Merry Christmas!
+            </div>
+
+            <p class="message">
+                💛 May your Christmas be filled with love, happiness, peace and endless blessings.
+                <br><br>
+                May this festive season bring beautiful moments and wonderful memories into your life.
+                <br><br>
+                Wishing you a magical Christmas 🎅
+            </p>
+
+            <div class="gifts">
+                🎁 🎄 ⭐ 🦌 🔔 🎅
+            </div>
+
+            <button class="back" onclick="goBack()">
+                ⬅ Go Back
+            </button>
+
+            <div class="footer">
+                Made with 💛 Just for You
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- JAVASCRIPT -->
+    <script>
+
+        // Show Greeting Function
+        function showGreeting() {
+
+            const name = document.getElementById('username').value.trim();
+
+            const error = document.getElementById('error');
+
+            if (name === '') {
+
+                error.textContent = 'Please enter your name! 🎅';
+
+                return;
+            }
+
+            error.textContent = '';
+
+            document.getElementById('greetingName').textContent =
+                'Happy Merry Christmas, ' + name + ' 🐰🐼💗♾️';
+
+            document.getElementById('firstScreen').classList.remove('active');
+
+            document.getElementById('secondScreen').classList.add('active');
+
+        }
+
+
+        // Clear Form Function
+        function clearForm() {
+
+            document.getElementById('username').value = '';
+
+            document.getElementById('error').textContent = '';
+
+        }
+
+
+        // Go Back Function
+        function goBack() {
+
+            document.getElementById('secondScreen').classList.remove('active');
+
+            document.getElementById('firstScreen').classList.add('active');
+
+        }
+
+
+        // Create Snow Animation
+        function createSnow() {
+
+            const snow = document.createElement('div');
+
+            snow.className = 'snow';
+
+            snow.textContent = '❄';
+
+            snow.style.left = Math.random() * 100 + 'vw';
+
+            snow.style.fontSize = (Math.random() * 15 + 10) + 'px';
+
+            snow.style.opacity = Math.random();
+
+            snow.style.animationDuration = (Math.random() * 5 + 5) + 's';
+
+            document.body.appendChild(snow);
+
+            setTimeout(() => snow.remove(), 10000);
+
+        }
+
+
+        // Snow Animation Interval
+        setInterval(createSnow, 150);
+
+    </script>
+
+</body>
+</html>
